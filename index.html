@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="la">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Breviarium Romanum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-bg"></div>
+
+  <header class="site-header">
+    <div class="header-ornament top-ornament">✦ ✧ ✦</div>
+    <div class="header-inner">
+      <div class="header-cross">✠</div>
+      <h1 class="site-title">Breviarium Romanum</h1>
+      <p class="site-subtitle">Officium Divinum</p>
+    </div>
+    <div class="header-ornament bottom-ornament">— ✦ —</div>
+  </header>
+
+  <nav class="rite-nav">
+    <button class="rite-btn active" data-rite="1962">Ritus 1962</button>
+    <div class="rite-divider">|</div>
+    <button class="rite-btn" data-rite="novus">Liturgia Horarum</button>
+  </nav>
+
+  <main class="main-content">
+    <!-- Date navigation -->
+    <div class="date-nav">
+      <button class="date-arrow" id="prev-day" aria-label="Dia anterior">◂</button>
+      <div class="date-display">
+        <div class="date-label" id="date-label"></div>
+        <div class="date-liturgical" id="date-liturgical"></div>
+      </div>
+      <button class="date-arrow" id="next-day" aria-label="Próximo dia">▸</button>
+    </div>
+
+    <!-- Hour selector -->
+    <div class="hours-nav" id="hours-nav">
+      <!-- populated by JS -->
+    </div>
+
+    <!-- Current hour indicator -->
+    <div class="current-hour-badge" id="current-hour-badge">
+      <span class="badge-cross">✠</span>
+      <span id="current-hour-name"></span>
+    </div>
+
+    <!-- Office content -->
+    <article class="office-content" id="office-content">
+      <div class="loading-cross">✠</div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-text">Deo gratias</div>
+    <div class="footer-ornament">✦</div>
+  </footer>
+
+  <script src="data/calendar.js"></script>
+  <script src="data/texts-1962.js"></script>
+  <script src="data/texts-novus.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

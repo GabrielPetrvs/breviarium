@@ -1,0 +1,555 @@
+/* ===================================================
+   BREVIARIUM ROMANUM — Stylesheet
+   Aesthetic: Manuscript iluminado / Liturgia clássica
+   =================================================== */
+
+:root {
+  --parchment: #f5edd6;
+  --parchment-dark: #e8d9b5;
+  --parchment-mid: #ede0c0;
+  --ink: #1a1209;
+  --ink-light: #3d2e14;
+  --red-liturgical: #8b1a1a;
+  --red-light: #b02020;
+  --gold: #9a7b2e;
+  --gold-light: #c4a052;
+  --gold-pale: #e8d080;
+  --brown-mid: #6b4c2a;
+  --shadow-color: rgba(26, 18, 9, 0.15);
+
+  --font-display: 'Cinzel Decorative', serif;
+  --font-heading: 'Cinzel', serif;
+  --font-body: 'IM Fell English', serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #2a1f0e;
+  color: var(--ink);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Background texture */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(154, 123, 46, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(139, 26, 26, 0.06) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===================================================
+   HEADER
+   =================================================== */
+.site-header {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 2.5rem 1rem 1.5rem;
+  background: linear-gradient(180deg, #1a1008 0%, #2a1f0e 100%);
+  border-bottom: 3px double var(--gold);
+}
+
+.header-ornament {
+  font-family: var(--font-heading);
+  color: var(--gold);
+  letter-spacing: 0.5em;
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.top-ornament { margin-bottom: 1rem; }
+.bottom-ornament { margin-top: 1rem; }
+
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.header-cross {
+  font-size: 2.2rem;
+  color: var(--gold-light);
+  line-height: 1;
+  text-shadow: 0 0 20px rgba(196, 160, 82, 0.4);
+  animation: glow-cross 4s ease-in-out infinite alternate;
+}
+
+@keyframes glow-cross {
+  from { text-shadow: 0 0 10px rgba(196, 160, 82, 0.3); }
+  to   { text-shadow: 0 0 30px rgba(196, 160, 82, 0.7); }
+}
+
+.site-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 5vw, 2.2rem);
+  color: var(--gold-light);
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.site-subtitle {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  color: var(--gold);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+/* ===================================================
+   RITE NAV
+   =================================================== */
+.rite-nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.8rem 1rem;
+  background: #1a1008;
+  border-bottom: 1px solid rgba(154, 123, 46, 0.3);
+}
+
+.rite-btn {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.3rem 0.8rem;
+  opacity: 0.5;
+  transition: opacity 0.3s, color 0.3s;
+}
+
+.rite-btn:hover { opacity: 0.8; }
+.rite-btn.active {
+  opacity: 1;
+  color: var(--gold-light);
+  border-bottom: 1px solid var(--gold-light);
+}
+
+.rite-divider {
+  color: var(--gold);
+  opacity: 0.3;
+  font-family: var(--font-heading);
+}
+
+/* ===================================================
+   MAIN CONTENT
+   =================================================== */
+.main-content {
+  position: relative;
+  z-index: 10;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ===================================================
+   DATE NAVIGATION
+   =================================================== */
+.date-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.date-arrow {
+  background: none;
+  border: 1px solid rgba(154, 123, 46, 0.4);
+  color: var(--gold);
+  font-size: 1rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.date-arrow:hover {
+  background: rgba(154, 123, 46, 0.15);
+  border-color: var(--gold-light);
+}
+
+.date-display {
+  text-align: center;
+  min-width: 200px;
+}
+
+.date-label {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  color: var(--gold-light);
+  letter-spacing: 0.1em;
+}
+
+.date-liturgical {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.8rem;
+  color: var(--red-liturgical);
+  margin-top: 0.2rem;
+  opacity: 0.9;
+}
+
+/* ===================================================
+   HOURS NAV
+   =================================================== */
+.hours-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.hour-btn {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--parchment);
+  background: rgba(245, 237, 214, 0.05);
+  border: 1px solid rgba(245, 237, 214, 0.15);
+  padding: 0.35rem 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  opacity: 0.6;
+}
+
+.hour-btn:hover {
+  opacity: 0.9;
+  border-color: rgba(245, 237, 214, 0.35);
+}
+
+.hour-btn.active {
+  opacity: 1;
+  color: var(--gold-pale);
+  background: rgba(154, 123, 46, 0.2);
+  border-color: var(--gold);
+}
+
+.hour-btn.current-hour {
+  color: var(--gold-pale);
+  border-color: var(--gold-light);
+  background: rgba(154, 123, 46, 0.15);
+}
+
+/* ===================================================
+   CURRENT HOUR BADGE
+   =================================================== */
+.current-hour-badge {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.badge-cross {
+  color: var(--gold-light);
+  font-size: 0.85rem;
+}
+
+#current-hour-name {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  color: var(--gold);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* ===================================================
+   OFFICE CONTENT — The manuscript
+   =================================================== */
+.office-content {
+  background: var(--parchment);
+  border: 1px solid var(--parchment-dark);
+  box-shadow:
+    0 0 0 4px rgba(154, 123, 46, 0.1),
+    0 0 0 8px rgba(26, 18, 9, 0.3),
+    0 20px 60px rgba(0,0,0,0.5),
+    inset 0 0 40px rgba(26, 18, 9, 0.03);
+  padding: 3rem 3.5rem;
+  position: relative;
+  min-height: 400px;
+}
+
+/* Manuscript inner border */
+.office-content::before {
+  content: '';
+  position: absolute;
+  inset: 0.8rem;
+  border: 1px solid rgba(154, 123, 46, 0.25);
+  pointer-events: none;
+}
+
+/* Corner ornaments */
+.office-content::after {
+  content: '';
+  position: absolute;
+  inset: 0.5rem;
+  border: 1px solid rgba(154, 123, 46, 0.1);
+  pointer-events: none;
+}
+
+/* Loading state */
+.loading-cross {
+  text-align: center;
+  font-size: 2rem;
+  color: var(--gold);
+  padding: 4rem;
+  animation: pulse-cross 2s ease-in-out infinite;
+}
+
+@keyframes pulse-cross {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* ===================================================
+   TYPOGRAPHIC ELEMENTS — Inside the office
+   =================================================== */
+
+/* Hour title (ex: "Laudes") */
+.hour-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
+  color: var(--red-liturgical);
+  text-align: center;
+  margin-bottom: 0.3rem;
+  letter-spacing: 0.05em;
+}
+
+.hour-subtitle {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  color: var(--brown-mid);
+  text-align: center;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  opacity: 0.7;
+}
+
+/* Divider ornament */
+.section-divider {
+  text-align: center;
+  color: var(--gold);
+  font-size: 0.8rem;
+  letter-spacing: 0.5em;
+  margin: 1.8rem 0;
+  opacity: 0.6;
+}
+
+/* Rubric (instructions in red) */
+.rubric {
+  font-family: var(--font-body);
+  font-style: italic;
+  color: var(--red-liturgical);
+  font-size: 0.85rem;
+  margin: 1rem 0 0.5rem;
+  line-height: 1.5;
+}
+
+/* Section heading (ex: "Hymnus", "Psalmus XCIV") */
+.section-heading {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red-liturgical);
+  margin: 1.5rem 0 0.6rem;
+}
+
+/* Latin text */
+.latin-text {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink);
+  line-height: 1.85;
+  margin-bottom: 0.8rem;
+}
+
+/* Versicle (V. / R.) */
+.versicle {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0.3rem 0;
+  line-height: 1.7;
+}
+
+.versicle-marker {
+  font-family: var(--font-heading);
+  color: var(--red-liturgical);
+  font-size: 0.9rem;
+  min-width: 1.2rem;
+  flex-shrink: 0;
+}
+
+.versicle-text {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+/* Doxology / Gloria Patri */
+.doxology {
+  font-family: var(--font-body);
+  font-style: italic;
+  color: var(--ink-light);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin: 0.5rem 0;
+  padding-left: 1rem;
+  border-left: 2px solid rgba(154, 123, 46, 0.3);
+}
+
+/* Antiphon */
+.antiphon {
+  font-family: var(--font-body);
+  font-style: italic;
+  color: var(--ink);
+  background: rgba(154, 123, 46, 0.07);
+  padding: 0.5rem 1rem;
+  border-left: 3px solid var(--gold);
+  margin: 0.8rem 0;
+  line-height: 1.7;
+}
+
+/* Capitulum / Lectio */
+.lectio {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink);
+  line-height: 1.9;
+  margin: 0.8rem 0;
+}
+
+/* Drop cap for first paragraph */
+.drop-cap::first-letter {
+  font-family: var(--font-display);
+  float: left;
+  font-size: 3.5rem;
+  line-height: 0.7;
+  margin-right: 0.1em;
+  margin-top: 0.1em;
+  color: var(--red-liturgical);
+}
+
+/* Psalm verse numbers */
+.psalm-verse-num {
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  color: var(--red-liturgical);
+  vertical-align: super;
+  margin-right: 0.2em;
+  opacity: 0.7;
+}
+
+/* Asterisk pause in psalm */
+.psalm-asterisk {
+  color: var(--red-liturgical);
+  font-weight: bold;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--brown-mid);
+  font-style: italic;
+}
+
+.empty-state .empty-cross {
+  font-size: 2rem;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 1rem;
+  opacity: 0.4;
+}
+
+/* ===================================================
+   FOOTER
+   =================================================== */
+.site-footer {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 1.5rem;
+  border-top: 1px solid rgba(154, 123, 46, 0.2);
+  background: #1a1008;
+}
+
+.footer-text {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.5;
+  margin-bottom: 0.4rem;
+}
+
+.footer-ornament {
+  color: var(--gold);
+  opacity: 0.3;
+  font-size: 0.7rem;
+}
+
+/* ===================================================
+   RESPONSIVE
+   =================================================== */
+@media (max-width: 600px) {
+  .office-content {
+    padding: 2rem 1.5rem;
+  }
+
+  .office-content::before,
+  .office-content::after {
+    inset: 0.5rem;
+  }
+}
+
+/* ===================================================
+   TRANSITIONS
+   =================================================== */
+.office-content {
+  transition: opacity 0.3s ease;
+}
+
+.office-content.fading {
+  opacity: 0;
+}
